@@ -4,7 +4,7 @@ const helmet = require('helmet');
 const { exec } = require('child_process');
 const fs = require('fs');
 const path = require('path');
-const { v4: uuidv4 } = require('uuid');
+const crypto = require('crypto');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -31,8 +31,8 @@ app.post('/', async (req, res) => {
       });
     }
 
-    // Generate unique filenames
-    const tempId = uuidv4();
+    // Generate unique filenames using crypto
+    const tempId = crypto.randomUUID();
     const htmlFile = path.join('/tmp', `${tempId}.html`);
     const pdfFile = path.join('/tmp', `${tempId}.pdf`);
 
