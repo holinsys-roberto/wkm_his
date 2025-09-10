@@ -2,7 +2,9 @@ version: '3.8'
 
 services:
   wkhtmltopdf-service:
-    build: .
+    build:
+      context: .
+      dockerfile: Dockerfile.ubuntu
     ports:
       - "3000:3000"
     environment:

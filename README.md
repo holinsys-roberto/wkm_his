@@ -25,15 +25,19 @@ The service will be available at `http://localhost:3000`
 
 ### Using Docker directly
 
-1. Build the image:
-   ```bash
-   docker build -t wkhtmltopdf-service .
-   ```
+**Option 1: Ubuntu-based (Recommended - more reliable)**
+```bash
+docker build -f Dockerfile.ubuntu -t wkhtmltopdf-service .
+docker run -p 3000:3000 wkhtmltopdf-service
+```
 
-2. Run the container:
-   ```bash
-   docker run -p 3000:3000 wkhtmltopdf-service
-   ```
+**Option 2: Alpine-based (smaller image)**
+```bash
+docker build -f Dockerfile -t wkhtmltopdf-service .
+docker run -p 3000:3000 wkhtmltopdf-service
+```
+
+**Note:** If you encounter issues with the Alpine version, use the Ubuntu-based Dockerfile which is more reliable for wkhtmltopdf installation.
 
 ## API Usage
 
